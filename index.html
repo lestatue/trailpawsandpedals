@@ -119,9 +119,11 @@
                 ),
                 url("Raven-Web.jpeg");
 
-            background-size: cover;
-            background-position: center;
+            background-size: cover, contain;
+            background-position: center, center;
             background-repeat: no-repeat;
+            background-color: #101815
+            
 
             display: flex;
             align-items: center;
@@ -412,7 +414,11 @@
         /* MOBILE */
 
         @media (max-width: 768px) {
-
+    
+     .hero {
+     background-size: cover, cover;
+     background-position: center, center;
+     }
             .nav-container {
                 flex-direction: column;
                 gap: 15px;
