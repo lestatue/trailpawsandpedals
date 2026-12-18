@@ -1,0 +1,84 @@
+name: Update Latest YouTube Video
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17,47 * * * *'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Checkout website
+        uses: actions/checkout@v6
+
+      - name: Get latest YouTube video
+        env:
+          CHANNEL_ID: UC7GsUWXQjDmXwYEYJqMCaCQ
+        run: |
+          python3 - <<'PY'
+          import os
+          import json
+          import urllib.request
+          import xml.etree.ElementTree as ET
+
+          channel = os.environ["CHANNEL_ID"]
+          url = (
+              "https://www.youtube.com/xml/feeds/videos.xml"
+              "?channel_id=" + channel
+          )
+
+          with urllib.request.urlopen(url, timeout=30) as response:
+              feed = ET.fromstring(response.read())
+
+          ns = {
+              "atom": "http://www.w3.org/2005/Atom",
+              "yt": "http://www.youtube.com/xml/schemas/2015"
+          }
+
+          entries = feed.findall("atom:entry", ns)
+
+          if not entries:
+              raise RuntimeError("No YouTube videos found")
+
+          entries.sort(
+              key=lambda entry: entry.findtext(
+                  "atom:published", default="", namespaces=ns
+              ),
+              reverse=True
+          )
+
+          latest = entries[0]
+
+          video = {
+              "id": latest.findtext("yt:videoId", namespaces=ns),
+              "title": latest.findtext("atom:title", namespaces=ns)
+          }
+
+          with open("latest-video.json", "w") as file:
+              json.dump(video, file)
+
+          print("Latest video:", video["title"])
+          PY
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload website
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
