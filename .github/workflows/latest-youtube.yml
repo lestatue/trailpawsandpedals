@@ -34,7 +34,7 @@ jobs:
 
           channel = os.environ["CHANNEL_ID"]
           url = (
-              "https://www.youtube.com/xml/feeds/videos.xml"
+              "https://www.youtube.com/feeds/videos.xml"
               "?channel_id=" + channel
           )
 
