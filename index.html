@@ -117,5 +117,55 @@
 <section class="section"><div class="next-chapter"><div class="eyebrow">THE JOURNEY CONTINUES</div><h2>A New Chapter Begins in <span class="highlight">2027</span> 🐾</h2><p>Sometimes life asks us to slow down, take a different path, and appreciate the journey from a new perspective.</p><p>With recovery on the trail ahead, the next few months will be less about speed and more about exploring.</p><p>Expect easy rides, new places, road trips, hiking, camping, and plenty of Raven content along the way.</p><p><strong>The goal isn't to ride harder. It's to keep moving forward, one adventure at a time.</strong></p></div></section>
 <section class="section" id="contact"><div class="contact-box"><h2>Let's <span class="highlight">Connect</span> 🐾</h2><div class="divider"></div><p>Have a favourite trail to recommend? A camping destination we should explore? A gear suggestion or collaboration idea?</p><p>Or just want to say hello? We'd love to hear from you!</p><p>📧 <a class="email" href="mailto:trailpawsandpedals@hotmail.com?subject=Hello%20Trail%20Paws%20%26%20Pedals">trailpawsandpedals@hotmail.com</a></p><a class="btn" href="mailto:trailpawsandpedals@hotmail.com?subject=Hello%20Trail%20Paws%20%26%20Pedals">✉️ Send an Email</a><p style="font-size:.9rem">If the button doesn't open your email app, copy the address above.</p></div></section>
 <footer><div class="footer-brand">🐾 Trail Paws &amp; Pedals</div><div class="footer-tagline">Two Wheels. Four Paws. Endless Adventures.</div><p>Exploring Canada, one trail at a time.</p><p>© 2026 Trail Paws &amp; Pedals. All Rights Reserved.</p></footer>
+
+<!-- Latest YouTube Video -->
+<section id="latest-video"
+  style="max-width:800px; margin:40px auto; padding:20px; text-align:center;">
+
+  <h2>🎬 Latest from Trail Paws & Pedals</h2>
+
+  <h3 id="video-title">Loading latest adventure...</h3>
+
+  <iframe
+    id="youtube-player"
+    width="100%"
+    height="400"
+    style="border:0; border-radius:12px;"
+    title="Latest YouTube Video"
+    loading="lazy"
+    allowfullscreen>
+  </iframe>
+
+  <p>
+    <a id="youtube-link"
+       href="#"
+       target="_blank"
+       rel="noopener noreferrer">
+      🐾 Watch on YouTube
+    </a>
+  </p>
+</section>
+
+<script>
+fetch('/latest-video.json')
+  .then(response => {
+    if (!response.ok) throw new Error('Video unavailable');
+    return response.json();
+  })
+  .then(video => {
+    document.getElementById('video-title').textContent = video.title;
+
+    document.getElementById('youtube-player').src =
+      'https://www.youtube.com/embed/' + encodeURIComponent(video.id);
+
+    document.getElementById('youtube-link').href =
+      'https://www.youtube.com/watch?v=' + encodeURIComponent(video.id);
+  })
+  .catch(error => {
+    console.error(error);
+    document.getElementById('latest-video').hidden = true;
+  });
+</script>
+  
 </body>
 </html>
